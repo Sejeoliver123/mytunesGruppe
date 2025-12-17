@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700" prefWidth="1200"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.mytunes.GUI.Controller.MyTunesController">
+
+    <!-- TOP: Player Controls -->
+    <top>
+        <VBox spacing="10" alignment="CENTER">
+
+            <!-- Player Controls -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="backwardButton" text="⏮" />
+                <Button fx:id="playButton" text="▶" onAction="#onPlaySongClicked" />
+                <Button fx:id="forwardButton" text="⏭" />
+                <Slider fx:id="soundBar" prefWidth="150" />
+                <Label fx:id="nowPlayingLabel" text="(none) ... is playing" />
+            </HBox>
+
+            <!-- Search / Filter -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Filter:" />
+                <TextField fx:id="searchFilter" prefWidth="150" />
+                <Button fx:id="searchButton" text="🔍" />
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <!-- LEFT: Playlist Table -->
+    <left>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+
+            <Label text="Playlists" />
+
+            <TableView fx:id="playlistTableView" prefHeight="450" prefWidth="260">
+                <columns>
+                    <TableColumn text="Name" prefWidth="120" />
+                    <TableColumn text="Songs" prefWidth="60" />
+                    <TableColumn text="Time" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button fx:id="newPlaylistButton" text="New..." onAction="#onNewPlaylistClicked"/>
+                <Button fx:id="editPlaylistButton" text="Edit..." onAction="#onEditPlaylistClicked"/>
+                <Button fx:id="deletePlaylistButton" text="Delete" onAction="#onDeletePlaylistClicked"/>
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- CENTER: Songs in Selected Playlist -->
+    <center>
+        <VBox spacing="10">
+
+            <Label text="Songs on Playlist" />
+
+            <ListView fx:id="playlistSongsList" prefHeight="450" />
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="upButton" text="⬆" />
+                <Button fx:id="downButton" text="⬇" />
+                <Button fx:id="deleteSongFromPlaylistButton" text="Delete" />
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- RIGHT: All Songs Table -->
+    <right>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+
+            <Label text="Songs" />
+
+            <TableView fx:id="songsTableView" prefHeight="450" prefWidth="450">
+                <columns>
+                    <TableColumn text="Title" prefWidth="150" />
+                    <TableColumn text="Artist" prefWidth="120" />
+                    <TableColumn text="Category" prefWidth="100" />
+                    <TableColumn text="Time" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="newSongButton" text="New..." onAction="#onNewSongClicked" />
+                <Button fx:id="editSongButton" text="Edit..." onAction="#onEditSongClicked" />
+                <Button fx:id="deleteSongButton" text="Delete" />
+                <Button fx:id="closeSongButton" text="Close" />
+            </HBox>
+
+        </VBox>
+    </right>
+
+</BorderPane>

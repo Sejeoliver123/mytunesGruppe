@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10" padding="10"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mytunes.gui.controllers.PlaylistEditorController">
+
+    <Label text="New Playlist" />
+
+    <TextField fx:id="txtName" promptText="Playlist name" />
+
+    <HBox spacing="10">
+        <Button text="Save" onAction="#handleSave" />
+        <Button text="Cancel" onAction="#handleCancel" />
+    </HBox>
+
+</VBox>

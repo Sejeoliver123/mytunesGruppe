@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10" padding="10"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mytunes.gui.controllers.SongEditorController">
+
+    <Label text="Add Song" />
+
+    <TextField fx:id="txtTitle" promptText="Title" />
+    <TextField fx:id="txtArtist" promptText="Artist" />
+    <TextField fx:id="txtCategory" promptText="Category" />
+    <TextField fx:id="txtTime" promptText="Time (mm:ss)" />
+
+    <HBox spacing="10">
+        <TextField fx:id="txtFilepath" promptText="MP3 file" editable="false" />
+        <Button text="Browse" onAction="#handleBrowse" />
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Save" onAction="#handleSave" />
+        <Button text="Cancel" onAction="#handleCancel" />
+    </HBox>
+
+</VBox>
