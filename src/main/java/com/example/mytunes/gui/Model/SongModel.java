@@ -1,4 +1,4 @@
-package com.example.mytunes.GUI.Controller.Model;
+package com.example.mytunes.gui.Model;
 
 import java.util.Objects;
 

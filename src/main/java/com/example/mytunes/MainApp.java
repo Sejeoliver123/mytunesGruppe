@@ -1,12 +1,29 @@
 package com.example.mytunes;
 
-@Override
-public void start(Stage stage) throws Exception {
+import com.example.mytunes.dal.db.DBInitializer;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-    DBInitializer.init();
+public class MainApp extends Application {
 
-    Parent root = FXMLLoader.load(getClass().getResource("/views/MainView.fxml"));
-    stage.setScene(new Scene(root));
-    stage.setTitle("MyTunes");
-    stage.show();
+    @Override
+    public void start(Stage stage) throws Exception {
+
+        DBInitializer.init();
+
+        Parent root = FXMLLoader.load(
+                getClass().getResource("/fxml/myTunes.fxml")
+        );
+
+        stage.setTitle("MyTunes");
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
